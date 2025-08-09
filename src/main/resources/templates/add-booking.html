@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Booking</title>
+</head>
+<body>
+    <h1>Add New Booking</h1>
+    <form th:action="@{/bookings/add}" th:object="${booking}" method="post">
+        <label>Car:</label>
+        <select th:field="*{car}">
+            <option th:each="car : ${cars}" 
+                    th:value="${car.id}" 
+                    th:text="${car.make + ' ' + car.model}"></option>
+        </select><br><br>
+
+        <label>Customer:</label>
+        <select th:field="*{customer}">
+            <option th:each="customer : ${customers}" 
+                    th:value="${customer.id}" 
+                    th:text="${customer.name}"></option>
+        </select><br><br>
+
+        <label>Start Date:</label>
+        <input type="date" th:field="*{startDate}" required><br><br>
+
+        <label>End Date:</label>
+        <input type="date" th:field="*{endDate}" required><br><br>
+
+        <label>Total Price:</label>
+        <input type="number" th:field="*{totalPrice}" required><br><br>
+
+        <button type="submit">Add Booking</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking List</title>
+</head>
+<body>
+    <h1>Booking List</h1>
+    <a href="/bookings/add">Add New Booking</a>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Car</th>
+            <th>Customer</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Total Price</th>
+            <th>Actions</th>
+        </tr>
+        <tr th:each="booking : ${bookings}">
+            <td th:text="${booking.id}"></td>
+            <td th:text="${booking.car.make + ' ' + booking.car.model}"></td>
+            <td th:text="${booking.customer.name}"></td>
+            <td th:text="${booking.startDate}"></td>
+            <td th:text="${booking.endDate}"></td>
+            <td th:text="${booking.totalPrice}"></td>
+            <td>
+                <a th:href="@{/bookings/delete/{id}(id=${booking.id})}">Delete</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

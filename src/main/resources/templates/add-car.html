@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Car</title>
+</head>
+<body>
+    <h1>Add New Car</h1>
+    
+    <form th:action="@{/cars/save}" th:object="${car}" method="post">
+        <div>
+            <label>Make:</label>
+            <input type="text" th:field="*{make}" required>
+        </div>
+        <br>
+
+        <div>
+            <label>Model:</label>
+            <input type="text" th:field="*{model}" required>
+        </div>
+        <br>
+
+        <div>
+            <label>Year:</label>
+            <input type="number" th:field="*{year}" required>
+        </div>
+        <br>
+
+        <div>
+            <label>Color:</label>
+            <input type="text" th:field="*{color}" required>
+        </div>
+        <br>
+
+        <div>
+            <label>Price Per Day:</label>
+            <input type="number" th:field="*{pricePerDay}" step="0.01" required>
+        </div>
+        <br>
+
+        <div>
+            <label>Is Available:</label>
+            <input type="checkbox" th:field="*{Available}">
+        </div>
+        <br>
+
+        <div>
+            <button type="submit">Add Car</button>
+        </div>
+    </form>
+
+    <br>
+    <a th:href="@{/cars}">Back to Car List</a>
+</body>
+</html>
